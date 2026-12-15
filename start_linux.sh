@@ -50,4 +50,9 @@ with sync_playwright() as p:
     fi
 fi
 
+# サービス登録（service_linux.sh）から呼ばれたときは、準備だけして終わる
+if [ "$TAGCLIP_SETUP_ONLY" = "1" ]; then
+    exit 0
+fi
+
 .venv/bin/python app.py
